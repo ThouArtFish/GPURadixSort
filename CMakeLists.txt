@@ -4,15 +4,12 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 # Name your executable
-set(PROJECT_NAME cool_game)
+set(PROJECT_NAME gpu_radix_sort)
 
 project(${PROJECT_NAME})
 
 # Path to source files
-set(PROJECT_SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/game/)
-
-# Change where the .exe is located - asset path depends on where this is located
-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR})
+set(PROJECT_SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/game/src/)
 
 include(FetchContent)
 FetchContent_Declare(
@@ -27,4 +24,7 @@ file(GLOB_RECURSE GAME_SOURCES CONFIGURE_DEPENDS
     ${PROJECT_SOURCE_DIR}*.c
 )
 add_executable(${PROJECT_NAME} ${GAME_SOURCES})
+
+target_include_directories(${PROJECT_NAME} PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/game/include)
+
 target_link_libraries(${PROJECT_NAME} PRIVATE TAGEngine)
